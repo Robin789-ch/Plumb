@@ -54,7 +54,7 @@ export function Sidebar({ editor }: { editor: Editor }) {
 	}
 
 	return (
-		<nav className={`sidebar ${dark ? 'sidebar--dark' : ''}`}>
+		<nav className={`sidebar ${dark ? 'tl-theme__dark' : 'tl-theme__light'}`}>
 			<div className="sidebar__header">Boards</div>
 			<ul className="sidebar__list">
 				{pages.map((page) => (
