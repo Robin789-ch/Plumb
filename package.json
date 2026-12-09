@@ -27,5 +27,7 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   },
-  "description": "A tldraw whiteboard that turns hand-drawn strokes into clean shapes."
+  "description": "A tldraw whiteboard that turns hand-drawn strokes into clean shapes.",
+  "license": "MIT",
+  "repository": "github:Robin789-ch/Plumb"
 }

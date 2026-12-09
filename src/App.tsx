@@ -1,4 +1,4 @@
-import { Shapes, type ShapeKind } from '@desert-ant-labs/shapes'
+import { DesertAnt, Shapes, type ShapeKind } from '@desert-ant-labs/shapes'
 import { useEffect, useState } from 'react'
 import { Tldraw, useValue, type Editor, type TLDrawShape, type TLShapeId } from 'tldraw'
 import 'tldraw/tldraw.css'
@@ -17,6 +17,10 @@ const KINDS: ShapeKind[] = ['line', 'curve', 'arrow', 'rectangle', 'ellipse', 't
 const MIN_SCREEN_PX = 16
 const ENABLED_KEY = 'drawshapes:detect'
 
+// Production builds set the keys at build time (see README, "Release"); development needs none.
+const DESERT_ANT_API_KEY: string | undefined = import.meta.env.VITE_DESERT_ANT_API_KEY
+const TLDRAW_LICENSE_KEY: string | undefined = import.meta.env.VITE_TLDRAW_LICENSE_KEY
+if (DESERT_ANT_API_KEY) DesertAnt.configure({ apiKey: DESERT_ANT_API_KEY })
 const shapesReady = Shapes.load()
 let enabled = localStorage.getItem(ENABLED_KEY) !== 'off'
 
@@ -83,6 +87,7 @@ export default function App() {
 				<Tldraw
 					// Storage names keep the app's old name so boards saved before the rename still load.
 					persistenceKey="drawshapes"
+					licenseKey={TLDRAW_LICENSE_KEY}
 					shapeUtils={shapeUtils}
 					overlayUtils={overlayUtils}
 					components={components}

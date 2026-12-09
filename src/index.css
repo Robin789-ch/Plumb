@@ -61,3 +61,4 @@ html, body { margin: 0; }
 }
 .sidebar__new span { font-size: 18px; line-height: 1; }
 .sidebar__new:hover { background: var(--sb-hover); color: var(--sb-text); }
+.sidebar__credit { padding: 2px 16px 12px; font-size: 11px; color: var(--sb-muted); }

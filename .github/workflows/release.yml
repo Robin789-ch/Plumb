@@ -51,6 +51,9 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Production keys, set as repository secrets. Builds without them still work.
+          VITE_TLDRAW_LICENSE_KEY: ${{ secrets.TLDRAW_LICENSE_KEY }}
+          VITE_DESERT_ANT_API_KEY: ${{ secrets.DESERT_ANT_API_KEY }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Plumb ${{ github.ref_name }}

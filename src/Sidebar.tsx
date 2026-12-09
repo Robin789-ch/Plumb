@@ -95,6 +95,8 @@ export function Sidebar({ editor }: { editor: Editor }) {
 			<button className="sidebar__new" onClick={create}>
 				<span>+</span> New board
 			</button>
+			{/* Desert Ant's license asks for a credit users can see. */}
+			<div className="sidebar__credit">Powered by Desert Ant Labs</div>
 		</nav>
 	)
 }

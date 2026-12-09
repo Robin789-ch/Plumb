@@ -41,7 +41,14 @@
       "nsis": {
         "installerHooks": "./windows/hooks.nsh"
       }
-    }
+    },
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../licenses/": "licenses/"
+    },
+    "license": "MIT",
+    "licenseFile": "../LICENSE"
   },
   "mainBinaryName": "plumb"
 }

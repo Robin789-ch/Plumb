@@ -2,9 +2,9 @@
 name = "plumb"
 version = "0.1.0"
 description = "A whiteboard that turns hand-drawn strokes into clean shapes."
-authors = ["Plumb"]
-license = ""
-repository = ""
+authors = ["Robin789-ch"]
+license = "MIT"
+repository = "https://github.com/Robin789-ch/Plumb"
 edition = "2024"
 rust-version = "1.92"
 
