@@ -1,0 +1,10 @@
+html, body { margin: 0; }
+.detect-toggle {
+  pointer-events: all;
+  display: flex; align-items: center; gap: 6px;
+  margin: 8px; padding: 6px 10px;
+  font: 12px system-ui, sans-serif;
+  background: var(--tl-color-panel, #fff);
+  border-radius: 8px; box-shadow: var(--tl-shadow-2, 0 1px 3px #0003);
+  cursor: pointer; user-select: none;
+}
