@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# DrawShapes
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A [tldraw](https://github.com/tldraw/tldraw) whiteboard that turns hand-drawn strokes into clean, editable tldraw shapes, using the [Desert Ant Shapes](https://github.com/Desert-Ant-Labs/desert-ant-core/blob/main/docs/models/shapes.md) model on your device. Boards are listed in a sidebar (Ctrl+\\) and saved on your machine.
 
-Currently, two official plugins are available:
+## Install
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Download the installer for your system from the [Releases](../../releases) page:
 
-## React Compiler
+| System | File | Launch from a terminal |
+|---|---|---|
+| Windows | `DrawShapes_x.y.z_x64-setup.exe` | `start drawshapes` (or Win+R, `drawshapes`) |
+| macOS | `DrawShapes_x.y.z_aarch64.dmg` (Apple silicon) or `_x64.dmg` (Intel) | `open -a DrawShapes` |
+| Linux | `.deb`, `.rpm` or `.AppImage` | `drawshapes` (deb and rpm) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The installers are not code-signed. Windows SmartScreen asks you to confirm with "More info", then "Run anyway". On macOS, right-click the app and choose Open the first time.
 
-## Expanding the Oxlint configuration
+The app needs an internet connection: it loads the shape model and tldraw's fonts and icons from the web.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Develop
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Needs Node 20+ and, for the desktop app, [Rust and the Tauri prerequisites](https://tauri.app/start/prerequisites/).
+
+```sh
+npm install
+npm run dev          # the app in your browser, at http://localhost:5173
+npm run tauri dev    # the desktop app, reloading as you edit
+npm run tauri build  # installers for this system, in src-tauri/target/release/bundle
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Release
+
+Push a version tag. GitHub Actions builds the macOS, Linux and Windows installers and attaches them to a draft release.
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Update the version in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml` before tagging.
+
+## Licenses
+
+tldraw needs a [license key](https://tldraw.dev/pricing) for production use; without one it shows a "Get a license" notice. Desert Ant Shapes needs an API key from [platform.desertant.com](https://platform.desertant.com) in production and is under the Desert Ant Labs Source-Available License.
