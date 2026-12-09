@@ -1,4 +1,4 @@
-# DrawShapes
+# Plumb
 
 A [tldraw](https://github.com/tldraw/tldraw) whiteboard that turns hand-drawn strokes into clean, editable tldraw shapes, using the [Desert Ant Shapes](https://github.com/Desert-Ant-Labs/desert-ant-core/blob/main/docs/models/shapes.md) model on your device. Boards are listed in a sidebar (Ctrl+\\) and saved on your machine.
 
@@ -8,9 +8,9 @@ Download the installer for your system from the [Releases](../../releases) page:
 
 | System | File | Launch from a terminal |
 |---|---|---|
-| Windows | `DrawShapes_x.y.z_x64-setup.exe` | `start drawshapes` (or Win+R, `drawshapes`) |
-| macOS | `DrawShapes_x.y.z_aarch64.dmg` (Apple silicon) or `_x64.dmg` (Intel) | `open -a DrawShapes` |
-| Linux | `.deb`, `.rpm` or `.AppImage` | `drawshapes` (deb and rpm) |
+| Windows | `Plumb_x.y.z_x64-setup.exe` | `start plumb` (or Win+R, `plumb`) |
+| macOS | `Plumb_x.y.z_aarch64.dmg` (Apple silicon) or `_x64.dmg` (Intel) | `open -a Plumb` |
+| Linux | `.deb`, `.rpm` or `.AppImage` | `plumb` (deb and rpm) |
 
 The installers are not code-signed. Windows SmartScreen asks you to confirm with "More info", then "Run anyway". On macOS, right-click the app and choose Open the first time.
 

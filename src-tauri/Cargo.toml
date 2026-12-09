@@ -1,8 +1,8 @@
 [package]
-name = "drawshapes"
+name = "plumb"
 version = "0.1.0"
 description = "A whiteboard that turns hand-drawn strokes into clean shapes."
-authors = ["DrawShapes"]
+authors = ["Plumb"]
 license = ""
 repository = ""
 edition = "2024"

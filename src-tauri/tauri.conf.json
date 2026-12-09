@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "DrawShapes",
+  "productName": "Plumb",
   "version": "0.1.0",
   "identifier": "io.drawshapes.app",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "DrawShapes",
+        "title": "Plumb",
         "width": 1400,
         "height": 900,
         "minWidth": 640,
@@ -43,5 +43,5 @@
       }
     }
   },
-  "mainBinaryName": "drawshapes"
+  "mainBinaryName": "plumb"
 }

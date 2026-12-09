@@ -81,6 +81,7 @@ export default function App() {
 			{editor && open && <Sidebar editor={editor} />}
 			<div className="canvas">
 				<Tldraw
+					// Storage names keep the app's old name so boards saved before the rename still load.
 					persistenceKey="drawshapes"
 					shapeUtils={shapeUtils}
 					overlayUtils={overlayUtils}

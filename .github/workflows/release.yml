@@ -1,4 +1,4 @@
-# Builds the DrawShapes installers for macOS, Linux and Windows when a version tag (v0.1.0, ...) is pushed,
+# Builds the Plumb installers for macOS, Linux and Windows when a version tag (v0.1.0, ...) is pushed,
 # and attaches them to a draft GitHub release to review and publish.
 name: Release
 
@@ -53,7 +53,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: DrawShapes ${{ github.ref_name }}
+          releaseName: Plumb ${{ github.ref_name }}
           releaseBody: Download the installer for your system below.
           releaseDraft: true
           args: ${{ matrix.args }}
