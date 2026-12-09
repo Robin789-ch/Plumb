@@ -1,13 +1,19 @@
-html, body { margin: 0; }
+/* tldraw's UI inherits the page font; without one it falls back to Times. One system stack for the whole app. */
+html, body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
 .detect-toggle {
   pointer-events: all;
   display: flex; align-items: center; gap: 6px;
   margin: 8px; padding: 6px 10px;
-  font: 12px system-ui, sans-serif;
-  background: var(--tl-color-panel, #fff);
-  border-radius: 8px; box-shadow: var(--tl-shadow-2, 0 1px 3px #0003);
+  font: inherit; font-size: 12px; font-weight: 500; line-height: 1; color: var(--tl-color-text-1);
+  background: var(--tl-color-panel);
+  border-radius: var(--tl-radius-3); box-shadow: var(--tl-shadow-2);
   cursor: pointer; user-select: none;
 }
+.detect-toggle input { margin: 0; accent-color: var(--tl-color-selected); }
 
 /* Layout: the boards sidebar beside the canvas. */
 .app { position: fixed; inset: 0; display: flex; }
@@ -19,46 +25,48 @@ html, body { margin: 0; }
   display: flex; align-items: center; gap: 8px;
   height: 40px; max-width: 220px; padding: 0 12px;
   border: 0; background: transparent; color: var(--tl-color-text-1, #1d1d1d);
-  font: 500 12px/1 var(--tl-font-sans, system-ui, sans-serif); cursor: pointer;
+  font: inherit; font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer;
   border-radius: var(--tl-radius-2, 6px);
 }
 .boards-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .boards-button:hover { background: var(--tl-color-muted-2, #0000000d); }
 
-/* Notion-like sidebar: warm gray, quiet text, hover-revealed actions. */
+/* Boards sidebar: wears tldraw's theme variables (Sidebar.tsx adds the tl-theme class) so it reads as one more panel. */
 .sidebar {
-  --sb-bg: #f7f7f5; --sb-text: #37352f; --sb-muted: #91918e; --sb-hover: #37352f0f; --sb-current: #37352f14; --sb-border: #37352f17;
   width: 240px; flex: none; display: flex; flex-direction: column;
-  background: var(--sb-bg); color: var(--sb-text); border-right: 1px solid var(--sb-border);
-  font: 14px/1.4 ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+  background: var(--tl-color-panel); color: var(--tl-color-text-1);
+  border-right: 1px solid var(--tl-color-divider);
+  font-size: 12px; line-height: 1.4;
   user-select: none;
 }
-.sidebar--dark { --sb-bg: #202020; --sb-text: #d4d4d4; --sb-muted: #7f7f7f; --sb-hover: #ffffff0e; --sb-current: #ffffff17; --sb-border: #ffffff12; }
-.sidebar__header { padding: 14px 14px 6px; font-size: 12px; font-weight: 600; color: var(--sb-muted); }
-.sidebar__list { list-style: none; margin: 0; padding: 0 6px; overflow-y: auto; flex: 1; }
-.sidebar__item {
-  display: flex; align-items: center; gap: 2px; height: 30px; padding: 0 4px 0 10px;
-  border-radius: 6px; cursor: pointer;
+.sidebar__header {
+  padding: 16px 16px 8px; font-size: 11px; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--tl-color-text-3);
 }
-.sidebar__item:hover { background: var(--sb-hover); }
-.sidebar__item.is-current { background: var(--sb-current); font-weight: 500; }
+.sidebar__list { list-style: none; margin: 0; padding: 0 8px; overflow-y: auto; flex: 1; }
+.sidebar__item {
+  display: flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px 0 10px;
+  border-radius: var(--tl-radius-2); cursor: pointer;
+}
+.sidebar__item:hover { background: var(--tl-color-muted-2); }
+.sidebar__item.is-current { background: var(--tl-color-hint); color: var(--tl-color-text); font-weight: 600; }
 .sidebar__name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sidebar__action {
-  display: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 4px;
-  background: transparent; color: var(--sb-muted); cursor: pointer; align-items: center; justify-content: center;
+  display: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--tl-radius-1);
+  background: transparent; color: var(--tl-color-text-3); cursor: pointer; align-items: center; justify-content: center;
 }
 .sidebar__item:hover .sidebar__action, .sidebar__action:focus-visible { display: flex; }
-.sidebar__action:hover { background: var(--sb-hover); color: var(--sb-text); }
+.sidebar__action:hover { background: var(--tl-color-muted-1); color: var(--tl-color-text); }
 .sidebar__input {
-  flex: 1; min-width: 0; height: 24px; padding: 0 6px; margin-left: -6px;
-  font: inherit; color: inherit; background: var(--sb-bg);
-  border: 1px solid #2383e2; border-radius: 4px; outline: none;
+  flex: 1; min-width: 0; height: 24px; padding: 0 6px; margin-left: -7px;
+  font: inherit; color: inherit; background: var(--tl-color-panel);
+  border: 1px solid var(--tl-color-selected); border-radius: var(--tl-radius-1); outline: none;
 }
 .sidebar__new {
-  display: flex; align-items: center; gap: 8px; margin: 6px; height: 30px; padding: 0 10px;
-  border: 0; border-radius: 6px; background: transparent; color: var(--sb-muted);
-  font: inherit; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; margin: 8px; height: 32px; padding: 0 10px;
+  border: 0; border-radius: var(--tl-radius-2); background: transparent; color: var(--tl-color-text-3);
+  font: inherit; font-weight: 500; text-align: left; cursor: pointer;
 }
-.sidebar__new span { font-size: 18px; line-height: 1; }
-.sidebar__new:hover { background: var(--sb-hover); color: var(--sb-text); }
-.sidebar__credit { padding: 2px 16px 12px; font-size: 11px; color: var(--sb-muted); }
+.sidebar__new span { font-size: 16px; line-height: 1; }
+.sidebar__new:hover { background: var(--tl-color-muted-2); color: var(--tl-color-text); }
+.sidebar__credit { padding: 0 18px 14px; font-size: 11px; color: var(--tl-color-text-3); opacity: .8; }
